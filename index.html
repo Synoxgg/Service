@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow &amp; Grace — Pan-India Beauty &amp; Makeup Service</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-neutral-950 text-neutral-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-neutral-950/85 backdrop-blur border-b border-neutral-800">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight text-white">Glow &amp; Grace Studio</h1>
+        <p class="text-xs text-neutral-400">On-Location Beauty &amp; Makeup • All India</p>
+      </div>
+      <a href="#booking-form" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-xs font-semibold text-white transition">
+        Book Now
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 space-y-8">
+
+    <!-- 5-Photo Gallery -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-semibold text-white">Portfolio Gallery</h2>
+        <span class="text-xs text-neutral-400">Swipe to view (5 photos)</span>
+      </div>
+
+      <!-- Main Active Photo -->
+      <div class="relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 aspect-[4/3] mb-3">
+        <img
+          id="mainPhoto"
+          src="photo1.webp"
+          alt="Service Portfolio Photo 1"
+          onerror="this.src='https://placehold.co/800x600/171717/a3a3a3?text=Upload+photo1.webp'"
+          class="w-full h-full object-cover transition duration-300"
+        />
+        <span id="photoCounter" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-xs text-white">
+          1 / 5
+        </span>
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="grid grid-cols-5 gap-2">
+        <button type="button" onclick="selectPhoto(1)" class="thumb-btn rounded-xl overflow-hidden border-2 border-rose-500 aspect-square bg-neutral-900">
+          <img src="photo1.webp" alt="Photo 1" onerror="this.src='https://placehold.co/200x200/171717/a3a3a3?text=1'" class="w-full h-full object-cover" />
+        </button>
+        <button type="button" onclick="selectPhoto(2)" class="thumb-btn rounded-xl overflow-hidden border-2 border-transparent aspect-square bg-neutral-900">
+          <img src="photo2.webp" alt="Photo 2" onerror="this.src='https://placehold.co/200x200/171717/a3a3a3?text=2'" class="w-full h-full object-cover" />
+        </button>
+        <button type="button" onclick="selectPhoto(3)" class="thumb-btn rounded-xl overflow-hidden border-2 border-transparent aspect-square bg-neutral-900">
+          <img src="photo3.webp" alt="Photo 3" onerror="this.src='https://placehold.co/200x200/171717/a3a3a3?text=3'" class="w-full h-full object-cover" />
+        </button>
+        <button type="button" onclick="selectPhoto(4)" class="thumb-btn rounded-xl overflow-hidden border-2 border-transparent aspect-square bg-neutral-900">
+          <img src="photo4.webp" alt="Photo 4" onerror="this.src='https://placehold.co/200x200/171717/a3a3a3?text=4'" class="w-full h-full object-cover" />
+        </button>
+        <button type="button" onclick="selectPhoto(5)" class="thumb-btn rounded-xl overflow-hidden border-2 border-transparent aspect-square bg-neutral-900">
+          <img src="photo5.webp" alt="Photo 5" onerror="this.src='https://placehold.co/200x200/171717/a3a3a3?text=5'" class="w-full h-full object-cover" />
+        </button>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking-form" class="bg-neutral-900/80 border border-neutral-800 rounded-2xl p-5 sm:p-6 space-y-6">
+      <div>
+        <h2 class="text-lg font-bold text-white">Book Your Appointment</h2>
+        <p class="text-xs text-neutral-400 mt-1">
+          Travel advance ₹1,000 booking confirm karne ke liye hai. Baaki service charge service complete hone ke baad dena hoga.
+        </p>
+      </div>
+
+      <form id="serviceForm" class="space-y-5">
+        <!-- Customer Details -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="customerName" class="block text-xs font-medium text-neutral-300 mb-1.5">Customer Name *</label>
+            <input
+              id="customerName"
+              type="text"
+              required
+              placeholder="Apna pura naam likhein"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-rose-500"
+            />
+          </div>
+          <div>
+            <label for="customerPhone" class="block text-xs font-medium text-neutral-300 mb-1.5">Mobile / WhatsApp Number *</label>
+            <input
+              id="customerPhone"
+              type="tel"
+              required
+              pattern="[0-9]{10}"
+              maxlength="10"
+              placeholder="10-digit mobile number"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-rose-500"
+            />
+          </div>
+        </div>
+
+        <!-- All India Location Selector -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="indiaState" class="block text-xs font-medium text-neutral-300 mb-1.5">State / Union Territory (India) *</label>
+            <select
+              id="indiaState"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:outline-none focus:border-rose-500"
+            >
+              <option value="">Select State / UT</option>
+              <optgroup label="States">
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chhattisgarh</option>
+                <option>Goa</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Tripura</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+              </optgroup>
+              <optgroup label="Union Territories">
+                <option>Andaman and Nicobar Islands</option>
+                <option>Chandigarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                <option>Delhi (NCT)</option>
+                <option>Jammu and Kashmir</option>
+                <option>Ladakh</option>
+                <option>Lakshadweep</option>
+                <option>Puducherry</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label for="cityArea" class="block text-xs font-medium text-neutral-300 mb-1.5">City / Area / Pincode *</label>
+            <input
+              id="cityArea"
+              type="text"
+              required
+              placeholder="e.g. Bhopal, MP Nagar 462011"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-rose-500"
+            />
+          </div>
+        </div>
+
+        <!-- Service Package Selection -->
+        <div>
+          <span class="block text-xs font-medium text-neutral-300 mb-2">Select Service Package *</span>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="serviceType" value="Half Service" data-price="3000" checked class="peer sr-only" onchange="updateSummary()" />
+              <div class="p-4 rounded-xl bg-neutral-950 border border-neutral-800 peer-checked:border-rose-500 peer-checked:bg-rose-500/10 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-white">Half Service</span>
+                  <span class="text-sm font-bold text-rose-400">₹3,000</span>
+                </div>
+                <p class="text-xs text-neutral-400 mt-1">Basic styling &amp; makeup package</p>
+                <p class="text-[11px] text-emerald-400 mt-2">Pay ₹3,000 after service</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="serviceType" value="Full Service" data-price="6000" class="peer sr-only" onchange="updateSummary()" />
+              <div class="p-4 rounded-xl bg-neutral-950 border border-neutral-800 peer-checked:border-rose-500 peer-checked:bg-rose-500/10 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-white">Full Service</span>
+                  <span class="text-sm font-bold text-rose-400">₹6,000</span>
+                </div>
+                <p class="text-xs text-neutral-400 mt-1">Complete bridal / premium full package</p>
+                <p class="text-[11px] text-emerald-400 mt-2">Pay ₹6,000 after service</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Breakdown Box -->
+        <div class="rounded-xl bg-neutral-950 border border-neutral-800 p-4 space-y-2 text-sm">
+          <div class="flex justify-between text-neutral-300">
+            <span>Travel Cost (Pay Now)</span>
+            <span class="font-semibold text-white">₹1,000</span>
+          </div>
+          <div class="flex justify-between text-neutral-300">
+            <span id="selectedPkgLabel">Half Service (Pay After Service)</span>
+            <span id="selectedPkgPrice" class="font-semibold text-emerald-400">₹3,000</span>
+          </div>
+          <div class="border-t border-neutral-800 pt-2 flex justify-between font-bold text-white">
+            <span>Total Package Value</span>
+            <span id="totalValue">₹4,000</span>
+          </div>
+        </div>
+
+        <!-- Pay Travel Cost Button -->
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-rose-500 hover:bg-rose-600 active:scale-[0.99] text-white font-semibold text-sm transition shadow-lg shadow-rose-500/20"
+        >
+          Pay Travel Cost — ₹1,000
+        </button>
+      </form>
+    </section>
+
+    <!-- Completed Confirmation Card (Hidden until payment confirmed) -->
+    <section id="completedCard" class="hidden bg-emerald-950/30 border border-emerald-500/40 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold">✓</div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Form Completed!</h3>
+          <p class="text-xs text-emerald-300">Aapki booking request submit ho chuki hai.</p>
+        </div>
+      </div>
+
+      <div id="bookingSummary" class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-4 text-sm space-y-1.5 text-neutral-300"></div>
+
+      <button
+        type="button"
+        onclick="resetBooking()"
+        class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-medium text-white transition"
+      >
+        Book Another Appointment
+      </button>
+    </section>
+  </main>
+
+  <!-- Travel Cost Payment Modal -->
+  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-sm w-full p-6 space-y-4 text-center">
+      <h3 class="text-base font-bold text-white">Pay ₹1,000 Travel Cost</h3>
+      <p class="text-xs text-neutral-400">
+        QR scan karein ya UPI app se ₹1,000 pay karein. Remaining <span id="modalBalance" class="text-emerald-400 font-semibold">₹3,000</span> service ke baad dena hoga.
+      </p>
+
+      <div class="bg-white rounded-xl p-3 w-48 h-48 mx-auto flex items-center justify-center">
+        <img
+          src="qr.webp"
+          alt="UPI QR Code"
+          onerror="this.src='https://placehold.co/300x300/ffffff/111111?text=Upload+qr.webp'"
+          class="w-full h-full object-contain"
+        />
+      </div>
+
+      <!-- Apna UPI ID neeche href me replace karein -->
+      <a
+        id="upiPayLink"
+        href="upi://pay?pa=yourupi@bank&pn=GlowAndGrace&am=1000&cu=INR&tn=TravelCost"
+        class="block w-full py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold text-white transition"
+      >
+        Open UPI App (₹1,000)
+      </a>
+
+      <div class="flex gap-2 pt-1">
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-medium text-neutral-300"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          onclick="confirmPayment()"
+          class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-xs font-semibold text-white"
+        >
+          I Have Paid ₹1,000
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const totalPhotos = 5;
+
+    function selectPhoto(num) {
+      const mainImg = document.getElementById('mainPhoto');
+      mainImg.src = `photo${num}.webp`;
+      mainImg.onerror = () => {
+        mainImg.src = `https://placehold.co/800x600/171717/a3a3a3?text=Upload+photo${num}.webp`;
+      };
+      document.getElementById('photoCounter').textContent = `${num} / ${totalPhotos}`;
+
+      document.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
+        btn.classList.toggle('border-rose-500', idx + 1 === num);
+        btn.classList.toggle('border-transparent', idx + 1 !== num);
+      });
+    }
+
+    function getSelectedPackage() {
+      const checked = document.querySelector('input[name="serviceType"]:checked');
+      return {
+        name: checked.value,
+        price: Number(checked.dataset.price)
+      };
+    }
+
+    function updateSummary() {
+      const pkg = getSelectedPackage();
+      document.getElementById('selectedPkgLabel').textContent = `${pkg.name} (Pay After Service)`;
+      document.getElementById('selectedPkgPrice').textContent = `₹${pkg.price.toLocaleString('en-IN')}`;
+      document.getElementById('totalValue').textContent = `₹${(pkg.price + 1000).toLocaleString('en-IN')}`;
+    }
+
+    const form = document.getElementById('serviceForm');
+    const modal = document.getElementById('paymentModal');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const pkg = getSelectedPackage();
+      document.getElementById('modalBalance').textContent = `₹${pkg.price.toLocaleString('en-IN')}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmPayment() {
+      closeModal();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const state = document.getElementById('indiaState').value;
+      const city = document.getElementById('cityArea').value.trim();
+      const pkg = getSelectedPackage();
+
+      document.getElementById('bookingSummary').innerHTML = `
+        <div><span class="text-neutral-400">Customer:</span> <strong class="text-white">${name}</strong> (${phone})</div>
+        <div><span class="text-neutral-400">Location:</span> <strong class="text-white">${city}, ${state}</strong></div>
+        <div><span class="text-neutral-400">Package:</span> <strong class="text-white">${pkg.name}</strong></div>
+        <div><span class="text-neutral-400">Travel Cost Paid:</span> <strong class="text-emerald-400">₹1,000</strong></div>
+        <div><span class="text-neutral-400">Balance After Service:</span> <strong class="text-rose-400">₹${pkg.price.toLocaleString('en-IN')}</strong></div>
+      `;
+
+      document.getElementById('booking-form').classList.add('hidden');
+      const done = document.getElementById('completedCard');
+      done.classList.remove('hidden');
+      done.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetBooking() {
+      form.reset();
+      updateSummary();
+      document.getElementById('completedCard').classList.add('hidden');
+      document.getElementById('booking-form').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
